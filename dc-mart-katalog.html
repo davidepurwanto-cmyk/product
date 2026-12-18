@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Mart — Katalog Makanan & Minuman</title>
+<style>
+:root{--green:#174b35;--green2:#236746;--orange:#f39a32;--cream:#fffaf1;--ink:#1e2b24;--muted:#6c786f;--line:#e9eee9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:var(--ink)}
+a{text-decoration:none;color:inherit}button,input{font:inherit}.topbar{background:var(--green);color:#e9f4ec;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:850;letter-spacing:-.8px;color:var(--green)}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900}
+.navlinks{display:flex;gap:25px;font-size:14px;color:#526157}.navlinks a:hover{color:var(--green2)}.nav-cta{background:var(--orange);color:#2b2418;padding:11px 17px;border-radius:999px;font-size:13px;font-weight:750}
+main{max-width:1160px;margin:auto;padding:0 22px}.hero{margin:30px 0 42px;border-radius:27px;overflow:hidden;background:linear-gradient(110deg,#123d2b 0%,#1d6040 63%,#347b50 100%);color:white;min-height:350px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;position:relative}
+.hero-copy{padding:48px 0 48px 48px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff35;padding:8px 12px;border-radius:30px;font-size:12px;color:#e7f3e9}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-2px;margin:20px 0 14px;max-width:550px}.hero p{color:#d5e6d9;line-height:1.7;max-width:430px;font-size:15px}.hero-btn{display:inline-block;background:var(--orange);color:#2b2418;padding:13px 19px;border-radius:12px;font-weight:800;margin-top:13px;font-size:14px}
+.hero-art{height:100%;min-height:350px;position:relative;display:grid;place-items:center}.hero-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.78;mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1d604000,#1d604033)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.8px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 0 8px;margin-bottom:28px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:10px 16px;color:#536158;font-size:13px;font-weight:650;cursor:pointer;transition:.2s}.chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:white}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.search{position:relative;flex:1;max-width:380px}.search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 15px 12px 42px;outline:none;background:#fbfcfa}.search input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #23674614}.search span{position:absolute;left:14px;top:10px;color:#7b887f}.count{font-size:13px;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white;transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-4px);box-shadow:0 14px 32px #173b2512}.product-img{height:180px;position:relative;background:#f3f5ef;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.product:hover .product-img img{transform:scale(1.05)}.tag{position:absolute;left:12px;top:12px;background:#fff;border-radius:30px;padding:6px 9px;font-size:10px;font-weight:800;color:var(--green)}
+.product-info{padding:15px}.category-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#89948b;font-weight:750}.product h3{font-size:15px;margin:7px 0 5px}.desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.price{font-weight:850;color:var(--green);font-size:16px}.order{border:0;border-radius:10px;background:#eaf3ec;color:var(--green);font-weight:800;padding:9px 11px;font-size:12px;cursor:pointer}.order:hover{background:var(--green);color:white}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.about{margin:65px 0;background:var(--cream);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about h2{font-size:26px;margin:0 0 10px}.about p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}.perks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.perk{background:white;border:1px solid #f1eadf;border-radius:14px;padding:16px;font-size:13px;font-weight:750}.perk span{display:block;font-size:22px;margin-bottom:7px}
+footer{background:#123d2b;color:#e8f2ea;margin-top:55px}.footer-inner{max-width:1160px;margin:auto;padding:34px 22px;display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-inner p{color:#bdd0c1;font-size:12px;margin:7px 0 0}.footer-note{font-size:12px;color:#bdd0c1;text-align:right}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-copy{padding:38px 30px 15px}.hero-art{min-height:210px}.hero-art img{mask-image:linear-gradient(180deg,transparent,#000 18%)}.about{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:520px){main{padding:0 15px}.nav{padding:12px 15px}.brand{font-size:20px}.nav-cta{padding:10px 12px;font-size:12px}.hero{margin:20px 0 32px;min-height:auto}.hero-copy{padding:30px 22px 10px}.hero h1{font-size:39px}.hero-art{min-height:175px}.section-head h2{font-size:23px}.products{gap:11px}.product-img{height:135px}.product-info{padding:11px}.product h3{font-size:13px}.desc{font-size:11px}.price{font-size:14px}.order{padding:8px;font-size:11px}.about{padding:22px;margin:45px 0}.footer-inner{display:block}.footer-note{text-align:left;margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="topbar">🍃 Pilihan makanan & minuman favorit, praktis dalam satu tempat</div>
+<header><nav class="nav">
+  <a class="brand" href="#"><span class="brand-mark">DC</span> DC Mart</a>
+  <div class="navlinks"><a href="#beranda">Beranda</a><a href="#kategori">Kategori</a><a href="#produk">Katalog Produk</a><a href="#tentang">Tentang Kami</a></div>
+  <a class="nav-cta" href="#produk">Lihat Katalog ↗</a>
+</nav></header>
+<main>
+<section class="hero" id="beranda">
+  <div class="hero-copy">
+    <span class="eyebrow">✨ Pilihan lezat setiap hari</span>
+    <h1>Temukan favoritmu di <span style="color:#ffc16e">DC Mart.</span></h1>
+    <p>Jelajahi aneka makanan, camilan, dan minuman pilihan. Temukan yang kamu suka dan pesan dengan mudah.</p>
+    <a class="hero-btn" href="#produk">Jelajahi Produk&nbsp; →</a>
+  </div>
+  <div class="hero-art"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Hidangan makanan pilihan"></div>
+</section>
+
+<section id="kategori">
+  <div class="section-head"><div><h2>Belanja berdasarkan kategori</h2><p>Pilih kategori untuk menemukan produk favoritmu.</p></div></div>
+  <div class="categories" id="categoryButtons">
+    <button class="chip active" data-category="Semua">Semua Produk</button>
+    <button class="chip" data-category="Makanan Berat">🍛 Makanan Berat</button>
+    <button class="chip" data-category="Camilan">🍟 Camilan</button>
+    <button class="chip" data-category="Dessert">🍰 Dessert</button>
+    <button class="chip" data-category="Minuman">🥤 Minuman</button>
+  </div>
+</section>
+
+<section id="produk">
+  <div class="section-head"><div><h2>Katalog Produk</h2><p>Produk pilihan dari DC Mart.</p></div></div>
+  <div class="toolbar">
+    <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama produk..."></div>
+    <span class="count" id="productCount"></span>
+  </div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section class="about" id="tentang">
+  <div><h2>Selamat datang di DC Mart!</h2><p>DC Mart hadir untuk memudahkan kamu menemukan berbagai pilihan makanan dan minuman. Lihat katalog kami, pilih produk favorit, lalu hubungi kami untuk melakukan pemesanan.</p></div>
+  <div class="perks">
+    <div class="perk"><span>🛍️</span>Pilihan produk beragam</div>
+    <div class="perk"><span>💬</span>Pemesanan mudah</div>
+    <div class="perk"><span>🌟</span>Produk pilihan</div>
+    <div class="perk"><span>📱</span>Praktis lewat WhatsApp</div>
+  </div>
+</section>
+</main>
+<footer><div class="footer-inner">
+  <div><a class="brand" href="#" style="color:white"><span class="brand-mark" style="background:#f39a32;color:#233323">DC</span> DC Mart</a><p>Your Favorite Food, All in One Place.</p></div>
+  <div class="footer-note">© <span id="year"></span> DC Mart. Semua hak dilindungi.<br>Harga dan ketersediaan dapat berubah.</div>
+</div></footer>
+<script>
+/* GANTI nomor berikut dengan nomor WhatsApp toko, gunakan format 62 tanpa tanda + */
+const WHATSAPP_NUMBER = "6281234567890";
+
+const products = [
+ {name:"Nasi Goreng Spesial",category:"Makanan Berat",price:25000,desc:"Nasi goreng gurih dengan topping pilihan.",tag:"Favorit",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80"},
+ {name:"Sate Ayam",category:"Makanan Berat",price:30000,desc:"Sate ayam dengan saus kacang yang lezat.",tag:"Populer",image:"https://images.unsplash.com/photo-1529563021893-cc83c992d75e?auto=format&fit=crop&w=700&q=80"},
+ {name:"Burger Beef",category:"Makanan Berat",price:28000,desc:"Burger dengan patty sapi dan sayuran segar.",tag:"",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"},
+ {name:"Kentang Goreng",category:"Camilan",price:15000,desc:"Kentang goreng renyah untuk teman santai.",tag:"",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"},
+ {name:"Brownies Cokelat",category:"Dessert",price:35000,desc:"Brownies cokelat lembut dengan rasa intens.",tag:"Favorit",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"},
+ {name:"Donat Glaze",category:"Dessert",price:12000,desc:"Donat empuk dengan lapisan glaze manis.",tag:"",image:"https://images.unsplash.com/photo-1551024506-0bcf9d8f8f8a?auto=format&fit=crop&w=700&q=80"},
+ {name:"Es Kopi Susu",category:"Minuman",price:18000,desc:"Kopi susu dingin yang creamy dan menyegarkan.",tag:"",image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"},
+ {name:"Thai Tea",category:"Minuman",price:15000,desc:"Teh susu khas Thailand dengan rasa nikmat.",tag:"",image:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"}
+];
+let activeCategory = "Semua";
+const grid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+
+function renderProducts(){
+ const term = searchInput.value.trim().toLowerCase();
+ const shown = products.filter(p => (activeCategory==="Semua" || p.category===activeCategory) && (p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term)));
+ document.getElementById("productCount").textContent = `${shown.length} produk`;
+ if(!shown.length){grid.innerHTML='<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>';return;}
+ grid.innerHTML = shown.map(p=>`
+ <article class="product">
+  <div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">${p.tag?`<span class="tag">${p.tag}</span>`:""}</div>
+  <div class="product-info"><div class="category-label">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div>
+   <div class="product-bottom"><span class="price">${rupiah(p.price)}</span><button class="order" onclick="orderProduct('${p.name.replace(/'/g,"\\'")}')">Pesan ↗</button></div>
+  </div>
+ </article>`).join("");
+}
+function orderProduct(name){
+ const message = `Halo DC Mart, saya ingin memesan ${name}. Apakah produk ini tersedia?`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");activeCategory=btn.dataset.category;renderProducts();
+}));
+searchInput.addEventListener("input",renderProducts);
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();
+</script>
+</body>
+</html>
